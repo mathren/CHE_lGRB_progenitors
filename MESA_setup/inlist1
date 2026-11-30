@@ -8,8 +8,13 @@ near_zams_relax_omega_div_omega_crit = .true.
 num_steps_to_relax_rotation          = 20  ! use this many steps to change value
 relax_omega_max_yrs_dt               = 1d3 ! << MS lifetime
 
+! change_D_omega_flag                = .true.
+! new_D_omega_flag                   = .true.
 change_D_omega_flag                  = .true.
 new_D_omega_flag                     = .true.
+use_D_omega_for_am_nu_rot            = .false.
+new_am_nu_rot_flag                   = .true.
+change_am_nu_rot_flag                = .true.
 
 pgstar_flag                          = .true.
 pause_before_terminate               = .false.
