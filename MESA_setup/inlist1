@@ -10,9 +10,10 @@ relax_omega_max_yrs_dt               = 1d3 ! << MS lifetime
 
 ! change_D_omega_flag                = .true.
 ! new_D_omega_flag                   = .true.
+
 change_D_omega_flag                  = .true.
 new_D_omega_flag                     = .true.
-use_D_omega_for_am_nu_rot            = .false.
+use_D_omega_for_am_nu_rot            = .false.  ! if using this with D_ST_factor=0 no ST AM transport
 new_am_nu_rot_flag                   = .true.
 change_am_nu_rot_flag                = .true.
 
