@@ -33,9 +33,9 @@ FOLDER_NAME=$PERIOD_VALUE
 
 cd WHERE_TO_RUN$FOLDER_NAME
 export OMP_NUM_THREADS=8
-export MESASDK_ROOT=/home/u20/mrenzo/codes/mesa/mesasdk
+export MESASDK_ROOT=/home/u20/mrenzo/codes/mesa/mesa-CHE/mesasdk/
 source $MESASDK_ROOT/bin/mesasdk_init.sh
-export MESA_DIR=/home/u20/mrenzo/codes/mesa/mesa-24.08.1/
+export MESA_DIR=/home/u20/mrenzo/codes/mesa/mesa-CHE/mesa-r24.03.1/
 
 echo "-------------"
 hostname
