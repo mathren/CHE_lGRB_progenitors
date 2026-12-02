@@ -22,6 +22,13 @@ pause_before_terminate               = .false.
 
 new_net_name                         = 'mesa_128.net' !"approx21_cr56.net" !  !
 
+! local cache
+eosDT_cache_dir      = './caches/eosDT_cache'
+ionization_cache_dir = './caches/ionization_cache'
+kap_cache_dir        = './caches/kap_cache'
+rates_cache_dir      = './caches/rates_cache'
+
+
 
 / ! end of star_job namelist
 
