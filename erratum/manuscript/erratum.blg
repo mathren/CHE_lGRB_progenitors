@@ -1,0 +1,47 @@
+This is BibTeX, Version 0.99d (TeX Live 2025/dev/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: erratum.aux
+The style file: aasjournalv7.bst
+Database file #1: erratum_CHE_GRB_progenitors.bib
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+You've used 11 entries,
+            3426 wiz_defined-function locations,
+            789 strings with 7424 characters,
+and the built_in function-call counts, 5894 in all, are:
+= -- 548
+> -- 395
+< -- 3
++ -- 135
+- -- 152
+* -- 563
+:= -- 1013
+add.period$ -- 11
+call.type$ -- 11
+change.case$ -- 72
+chr.to.int$ -- 11
+cite$ -- 11
+duplicate$ -- 216
+empty$ -- 329
+format.name$ -- 168
+if$ -- 1183
+int.to.chr$ -- 1
+int.to.str$ -- 0
+missing$ -- 22
+newline$ -- 52
+num.names$ -- 44
+pop$ -- 67
+preamble$ -- 1
+purify$ -- 72
+quote$ -- 0
+skip$ -- 187
+stack$ -- 0
+substring$ -- 269
+swap$ -- 44
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 110
+warning$ -- 0
+while$ -- 43
+width$ -- 0
+write$ -- 161

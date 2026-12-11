@@ -1,0 +1,198 @@
+\documentclass[%linenumbers,
+trackchanges,twocolumn]{aastex701}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{hyperref}
+% Put this in your preamble
+\usepackage{xcolor}
+
+\newcommand{\todo}[1]{{$\blacksquare$~\textbf{\color{red}#1}~$\blacksquare$}}
+
+\DeclareRobustCommand{\Eqref}[1]{Eq.~\ref{#1}}
+\DeclareRobustCommand{\Figref}[1]{Fig.~\ref{#1}}
+\DeclareRobustCommand{\Tabref}[1]{Tab.~\ref{#1}}
+\DeclareRobustCommand{\Secref}[1]{Sec.~\ref{#1}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% If you want to update directly the text, please use a custom color
+%
+% \newcommand{\yourname}[1]{\textcolor{green!75!black}{#1}}
+%
+% copy/uncomment the line above, edit the string <yourname> and color (avoid
+% red, you can blend colors (the example above is 75% green and 25% black).
+% Then in the manuscript do \yourname{your text}.
+% Please don't leave overleaf comments as I will not see them.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\graphicspath{{figures/}}
+
+
+\begin{document}
+
+\title{Erratum: A grid of fast-rotating, chemically-homogeneous,
+  supernova and/or long-GRB progenitors (2026, ApJS, 287, 14)}
+
+\author[0000-0002-6718-9472]{M.~Renzo}
+\affiliation{Steward Observatory, Department of Astronomy, University of Arizona, 933 N. Cherry Ave., Tucson, AZ 85721, USA}
+\affiliation{Center for Computational Astrophysics, Flatiron Institute, 162 5th Avenue, New York, NY 10010, USA}
+\email{mrenzo@arizona.edu}
+
+\author[0000-0003-3115-2456]{O.~Gottlieb}
+\affiliation{Department of Physics and Kavli Institute for Astrophysics and Space Research, Massachusetts Institute of Technology, Cambridge, MA 02139, USA}
+\affiliation{Center for Computational Astrophysics, Flatiron Institute, 162 5th Avenue, New York, NY 10010, USA}
+\email{ogot@mit.edu}
+
+\author[0000-0003-2776-082X]{H.~S.~Chan}
+\affiliation{ILA, University of Colorado and National Institute of Standards and Technology, 440 UCB, Boulder, CO 80309-0440, USA}
+\affiliation{Department of Astrophysical and Planetary Sciences, University of Colorado, 391 UCB, Boulder, CO 80309, USA}
+\affiliation{Center for Computational Astrophysics, Flatiron Institute, 162 5th Avenue, New York, NY 10010, USA}
+\email{hschanastrophy1997@gmail.com}
+
+\author[0000-0003-1012-3031]{J.~A.~Goldberg}
+\affiliation{Department of Physics and Astronomy, Michigan State University, East Lansing, MI 48824, USA}
+\affiliation{Center for Computational Astrophysics, Flatiron Institute, 162 5th Avenue, New York, NY 10010, USA}
+\email{goldstar@msu.edu}
+
+\author[0000-0002-2215-1841]{A.~Grichener}
+\affiliation{Steward Observatory, Department of Astronomy, University of Arizona, 933 N. Cherry Ave., Tucson, AZ 85721, USA}
+\email{\todo{agrichener@arizona.edu}}
+
+\author[0000-0002-8134-4854]{K.~Sen}
+\affiliation{Steward Observatory, Department of Astronomy, University of Arizona, 933 N. Cherry Ave., Tucson, AZ 85721, USA}
+\email{ksen@arizona.edu}
+
+\author[0000-0002-8465-8090]{N.~Shah}
+\affiliation{Steward Observatory, Department of Astronomy, University of Arizona, 933 N. Cherry Ave., Tucson, AZ 85721, USA}
+\email{neevshah@arizona.edu}
+
+\author[0000-0002-5794-4286]{E.~Farag}
+\affiliation{Department of Astronomy, Yale University, New Haven, CT 06511, USA}
+\email{ebraheem.farag@yale.edu}
+
+\author[0000-0002-8171-8596]{Matteo Cantiello}
+\affiliation{Center for Computational Astrophysics, Flatiron Institute, 162 5th Avenue, New York, NY 10010, USA}
+\affiliation{Department of Astrophysical Sciences, Princeton University, Princeton, NJ 08544, USA}
+\email{mcantiello@flatironinstitute.org}
+
+\section*{} % force correct format
+
+Due to a configuration error, the numerical simulations presented in
+\cite{renzo:26} calculated only passively the magnetic torques of the
+Tayler-Spruit dynamo \citep{tayler:73, spruit:02} without applying
+them to the star. This effectively means the evolution proceeds like
+in pure hydrodynamical stars, with only non-magnetic hydrodynamical
+torques contributing to angular momentum transport (e.g.,
+Solberg-Hoiland instability, Goldreich-Schubert-Fricke instability,
+Eddington-Sweet meridional circulations, and dynamical and secular
+shears, see, e.g., \citealt{heger:00} for a review). This error also
+affects the progenitor star in \cite{gottlieb:24} and \cite{renzo:24}
+and the models underlying the ``averaged progenitor'' of
+\cite{chan:26}, which were also effectively evolved as non-magnetic
+models. This also explains the large core angular momentum at the
+onset of collapse compared to other models in the literature.
+
+The main conclusions of \cite{renzo:26} remain valid, namely
+(\emph{i}) Fast-rotating core-collapse supernova progenitor models are
+sparse in the literature, (\emph{ii}) Small nuclear-reaction networks
+are insufficient to capture the core-structure for explosion studies
+\cite[e.g.,][]{farmer:16, renzo:24}, including for fast-rotating
+models with or without magnetic torques.
+
+Here, we recompute the entire grid of 781 initially fast-rotating
+single stars from \cite{renzo:26}, but properly applying the
+Tayler-Spruit torques throughout the evolution. These corrected models
+are publicly available at \todo{zenodo}.
+
+\begin{figure}[tp]
+  % \includegraphics[width=0.47\textwidth]{erratum_overview_grid}
+  \caption{Overview of the grid success rate including the TS dynamo.
+    Green checkmarks correspond to successful models. Red crosses
+    correspond to models that either do not reach infall velocities of
+    $-300\,\mathrm{km\ s^{-1}}$ or they exhibit large luminosity and
+    effective temperature excursions that are treated unphysically in
+    our setup and can impact the core-structure.}
+  \label{fig:grid_success}
+\end{figure}
+
+The added magnetic torques extract more angular momentum from the
+inner regions throughout the evolution, resulting in more models
+expanding redward to lower temperatures, even after evolving
+homogeneously on the main sequence. This is especially true for lower
+masses $M\lesssim 30\,M_{\odot}$\todo{confirm} and initial rotation
+rates, both corresponding to lower wind mass-loss rates.
+
+\begin{figure}[bp]
+%  \includegraphics[width=0.5\textwidth]{erratum_HRD.pdf}
+  \caption{Herzsprung-Russel diagram of rotationally-induced
+    chemically-homogeneous evolving single star models with
+    Talyer-Spruit torques applied. The orange thick line marks a
+    representative $40M_{\odot}$,
+    $\omega_{\rm ZAMS}=0.6\,\omega_{\rm crit}$, and the thin black
+    dot-dashed line shows an otherwise identical model computed with
+    only 22-isotopes. Other colors indicate
+    $\omega_{\rm ZAMS}/\omega_{\rm crit}$ as in Fig.~\ref{fig:xi_M}.}
+  \label{fig:HRD}
+\end{figure}
+
+
+\begin{figure*}[htbp]
+  \centering
+  % \includegraphics[width=\textwidth]{erratum_multipanel_grid.pdf}
+  \caption{\emph{Top left}: Inner specific entropy profiles. The red
+    dashed horizontal line marks the $s=4\,k_{B}N_{A}$ location often
+    used in ``explodability'' criteria \cite[e.g.,][]{ertl:16,
+      ertl:20}. \emph{Top right:} Inner electron fraction $Y_{e}(m)$
+    profile as a function of mass. The red dashed vertical line marks
+    $\mathcal{M}=1.75\,M_{\odot}$ used to calculate the compactness
+    $\xi_{1.75}$. \emph{Bottom left:} Density profiles as a function
+    of Lagrangian mass coordinate $m$ on a logarithmic scale. The
+    inset zooms on the inner region and uses a linear scale.
+    \emph{Bottom right:} Specific angular momentum profiles as a
+    function of $m$. In each panel, the orange thick line marks a
+    representative $40M_{\odot}$,
+    $\omega_{\rm ZAMS}=0.6\,\omega_{\rm crit}$ used in
+    \cite{gottlieb:24}, and the thin black dot-dashed line shows an
+    otherwise identical model computed with only 22-isotopes from
+    \cite{renzo:24}. Other colors indicate
+      $\omega_{\rm ZAMS}/\omega_{\rm crit}$ as in
+      Fig.~\ref{fig:xi_M}.}
+  \label{fig:multipanel}
+\end{figure*}
+
+\begin{figure}[tbp]
+  % \includegraphics[width=0.5\textwidth]{erratum_B_grid.pdf}
+  \caption{Azimuthal (top) and radial (bottom, local) component of the
+    magnetic field generated by the Tayler-Spruit dynamo as a function
+    of Lagrangian mass coordinate. The orange thick line shows
+    the $40M_{\odot}$, $\omega_{\rm ZAMS}=0.6\,\omega_{\rm crit}$
+    model from \cite{gottlieb:24} and the thin black dot-dashed line
+    shows an otherwise identical model computed with only 22-isotopes
+    from \cite{renzo:24}. Other colors indicate
+      $\omega_{\rm ZAMS}/\omega_{\rm crit}$ as in
+      Fig.~\ref{fig:xi_M}.}
+  \label{fig:B}
+\end{figure}
+
+\begin{figure}[tbp]
+  % \includegraphics[width=0.5\textwidth]{erratum_xi_M}
+  \caption{Compactness as a function of initial mass and rotation rate
+    for single CHE models. Higher values of compactness
+    $\xi_{\mathcal{M}}$ favor BH formation, but this does not imply
+    without outflows and/or electromagnetic transients
+    \citep[e.g.,][]{burrows:25, chan:26}. Colors
+      indicate $\omega_{\rm ZAMS}/\omega_{\rm crit}$.}
+  \label{fig:xi_M}
+\end{figure}
+
+
+
+\bibliographystyle{aasjournalv7}
+\bibliography{erratum_CHE_GRB_progenitors.bib}
+
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: LaTeX
+%%% TeX-master: t
+%%% End:
