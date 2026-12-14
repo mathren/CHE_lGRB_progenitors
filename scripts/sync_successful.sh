@@ -1,22 +1,37 @@
 #!/bin/bash
 
-# Usage: ./sync_successful.sh <DESTINATION>
-#   threads for xz: NCPU=8 ./sync_successful.sh <DESTINATION>   (default 4)
-#   <DESTINATION> is anything rsync accepts, e.g. user@host:/path/to/dir/ or /local/path/
-# Tars every successfully completed run to <BASE>/<mass>_rot<rot>.tar.xz (same naming as
-# restart_grid.sh; existing tarballs are reused) and rsyncs those tarballs to <DESTINATION>.
+# Run on the LOCAL machine (the one receiving the data).
+# Usage: ./sync_successful.sh <user@host:/remote/grid/folder> <LOCAL_DESTINATION>
+#   threads for xz on the remote: NCPU=8 ./sync_successful.sh ...   (default 4)
+# On the remote host: tars every successfully completed run to
+#   <grid>/<mass>_rot<rot>.tar.xz (same naming as restart_grid.sh; existing tarballs are reused)
+# then rsyncs those tarballs from the remote host to <LOCAL_DESTINATION>.
 
-DEST=$1
-if [ -z "$DEST" ]; then
-    echo "usage: $0 <DESTINATION>"
+if [ $# -ne 2 ] || [[ "$1" != *:* ]]; then
+    echo "usage: $0 <user@host:/remote/grid/folder> <LOCAL_DESTINATION>"
     exit 1
 fi
-
-BASE=${BASE:-/xdisk/mrenzo/mrenzo/CHE_lGRB_progenitors/data/ST_fixed}
+HOST=${1%%:*}
+RBASE=${1#*:}; RBASE=${RBASE%/}
+DEST=${2%/}
 SUCCESS_CODE=fe_core_infall_limit
-OUTPUT_FILE=output.txt
 NCPU=${NCPU:-4}
-LIST=$BASE/successful_tarballs.txt   # tarballs sent in this pass (relative to BASE)
+
+mkdir -p "$DEST" || exit 1
+
+# reuse one ssh connection for both steps (single login / 2FA prompt)
+CTRL=$HOME/.ssh/cm-sync-%r@%h:%p
+SSH_OPTS=(-o ControlMaster=auto -o ControlPath="$CTRL" -o ControlPersist=10m)
+
+# ---- step 1: on the remote host, find successful runs and tar them ----
+ssh "${SSH_OPTS[@]}" "$HOST" bash -s -- "$RBASE" "$SUCCESS_CODE" "$NCPU" <<'REMOTE'
+BASE=$1
+SUCCESS_CODE=$2
+NCPU=$3
+OUTPUT_FILE=output.txt
+LIST=$BASE/successful_tarballs.txt   # tarballs to send (relative to BASE)
+
+[ -d "$BASE" ] || { echo "grid folder not found on remote: $BASE"; exit 1; }
 
 # last termination code in a MESA output (read from stdin)
 get_code() {
@@ -41,42 +56,47 @@ for t in "$BASE"/*_rot*.tar.xz; do
 done
 
 for key in $(printf "%s\n" "${!runs[@]}" | sort -n -k1,1 -k2,2 | tr ' ' '|'); do
-        mass=${key%|*}; rot=${key#*|}
-        name=$(printf "%.1f_rot%.2f.tar.xz" "$mass" "$rot")
-        tarball=$BASE/$name
-        rel=$mass/rot_$rot
+    mass=${key%|*}; rot=${key#*|}
+    name=$(printf "%.1f_rot%.2f.tar.xz" "$mass" "$rot")
+    tarball=$BASE/$name
+    rel=$mass/rot_$rot
 
-        # termination code: from the folder if present, otherwise from inside the tarball
-        if [ -f "$BASE/$rel/$OUTPUT_FILE" ]; then
-            code=$(get_code < "$BASE/$rel/$OUTPUT_FILE")
-        elif [ -f "$tarball" ]; then
-            code=$(tar -xJOf "$tarball" "$rel/$OUTPUT_FILE" 2>/dev/null | get_code)
+    # termination code: from the folder if present, otherwise from inside the tarball
+    if [ -f "$BASE/$rel/$OUTPUT_FILE" ]; then
+        code=$(get_code < "$BASE/$rel/$OUTPUT_FILE")
+    elif [ -f "$tarball" ]; then
+        code=$(tar -xJOf "$tarball" "$rel/$OUTPUT_FILE" 2>/dev/null | get_code)
+    else
+        continue
+    fi
+    [ "$code" == "$SUCCESS_CODE" ] || continue
+
+    if [ ! -f "$tarball" ]; then
+        # write to .part and rename when verified, so an interrupted run leaves no bad tarball
+        if XZ_OPT="-T$NCPU" tar -cJf "$tarball.part" -C "$BASE" \
+               --exclude="$rel/.mesa_temp_cache" --exclude="$rel/caches" "$rel" \
+           && tar -tJf "$tarball.part" > /dev/null && mv "$tarball.part" "$tarball"; then
+            echo "compressed $rel -> $name"
         else
+            echo "compression FAILED for $rel, skipping"
+            rm -f "$tarball.part"
+            n_fail=$((n_fail + 1))
             continue
         fi
-        [ "$code" == "$SUCCESS_CODE" ] || continue
-
-        if [ ! -f "$tarball" ]; then
-            if XZ_OPT="-T$NCPU" tar -cJf "$tarball" -C "$BASE" \
-                   --exclude="$rel/.mesa_temp_cache" --exclude="$rel/caches" "$rel" \
-               && tar -tJf "$tarball" > /dev/null; then
-                echo "compressed $rel -> $name"
-            else
-                echo "compression FAILED for $rel, skipping"
-                rm -f "$tarball"
-                n_fail=$((n_fail + 1))
-                continue
-            fi
-        fi
-        echo "$name" >> "$LIST"
-        n_ok=$((n_ok + 1))
+    fi
+    echo "$name" >> "$LIST"
+    n_ok=$((n_ok + 1))
 done
 
 echo "successful runs to transfer: $n_ok (compression failures: $n_fail)"
-[ $n_ok -eq 0 ] && exit 0
+REMOTE
+[ $? -eq 0 ] || { echo "remote step failed"; exit 1; }
 
-# --partial: resume interrupted transfers; unchanged files already at DEST are skipped
-rsync -av --partial --files-from="$LIST" "$BASE/" "$DEST"
+# ---- step 2: pull the tarballs (file list is read on the remote host) ----
+# --partial: resume interrupted transfers; files already in DEST are skipped
+rsync -av --partial -e "ssh ${SSH_OPTS[*]}" \
+      --files-from=:"$RBASE/successful_tarballs.txt" "$HOST:$RBASE/" "$DEST/"
 status=$?
+ssh "${SSH_OPTS[@]}" -O exit "$HOST" 2>/dev/null
 echo "rsync exit code: $status"
 exit $status
