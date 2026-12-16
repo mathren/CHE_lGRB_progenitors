@@ -100,15 +100,6 @@ def get_delta_HR_div_delta_logR(hfile):
     return delta_HR, delta_logR
 
 
-# def get_vsurf_div_v_kh(hfile):
-#     """ MESA can output this, but we calculate it in post-processing
-#     because we didn't save it """
-#     src, col = getSrcCol(hfile)
-#     v_surf = src[:, col.index("v_surf")]
-#     kh_timescale = src[:, col.index("kh_timescale")]*secyer
-#     r = 10.**(src[:, col.index("photosphere_log_r")])*Rsun_cm
-#     return v_surf/(r/kh_timescale)
-
 def HRD_crossing_out_spikes(model, max_dR = 1e-2, max_dLT = 5e-2, do_plot = True):
     try:
         hfile = model+"/LOGS1/history.data"
@@ -162,7 +153,7 @@ def list_all_single_models(root):
     finds all the models of given M and initial rotation rate in a
     grid of single stars
     """
-    all_single_models = [x for x in glob.glob(root+"/*/*rot*") if "tar" not in x]
+    all_single_models = [x for x in glob.glob(root+"/*_rot*trim") if "tar" not in x]
     print(all_single_models)
     return all_single_models, len(all_single_models)
 
@@ -245,10 +236,10 @@ def grid_plot(root):
 def HRD_crossing_out_spikes(model, max_dR = 1e-2, max_dLT = 5e-2, do_plot = True):
     try:
         hfile = model+"/LOGS1/history.data"
-        src, col = getSrcCol(hfile)
+        src, col = get_src_col(hfile)
     except FileNotFoundError:
         hfile = model+"/LOGS/history.data"
-        src, col = getSrcCol(hfile)
+        src, col = get_src_col(hfile)
     logT = src[:, col.index("log_Teff")]
     logL = src[:, col.index("log_L")]
 
@@ -335,5 +326,5 @@ def main(root):
 
 
 if __name__ == "__main__":
-    root = "../raw_data/"  # this is the location of the full grid output including failing models
-    # main(root)
+    root = "/home/mrenzo/Runs/CHE_jets/ST_on/"# "../raw_data/"  # this is the location of the full grid output including failing models
+    main(root)
